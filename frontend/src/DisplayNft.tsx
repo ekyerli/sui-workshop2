@@ -4,6 +4,7 @@ import { useNetworkVariable } from "./networkConfig";
 import { Card, Text, Heading, Box } from "@radix-ui/themes";
 //Type
 import { PaginatedObjectsResponse, SuiObjectData } from "@mysten/sui/client";
+import { mintNft } from "./lib/contract";
 
 interface NFTFields {
   name: string;
@@ -37,7 +38,7 @@ function DisplayNft({ refreshKey }: { refreshKey: number }) {
         showContent: true,
       },
       filter: {
-        StructType: // TODO: Add the struct type for the NFT
+        StructType: `${packageId}::mintnft::mint`
       },
     },
     {

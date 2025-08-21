@@ -28,7 +28,7 @@ function MintNft({
   } = useSignAndExecuteTransaction();
 
   const handleMintNft = (nft: Nft) => {
-    const tx = // TODO: Add the transaction for the mint function
+    const tx = mintNft(nft,packageId,mintAddresses)
       signAndExecuteTransaction(
         {
           transaction: tx,
